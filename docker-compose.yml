@@ -1,24 +1,32 @@
-version: '3.8'
-
 services:
-  qdrant:
-    image: qdrant/qdrant:latest
-    container_name: qdrant-vector-store
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-local
     ports:
-      - "6333:6333"
-      - "6334:6334"
+      - "127.0.0.1:11434:11434"
     volumes:
-      - qdrant_data:/qdrant/storage
+      - ollama_data:/root/.ollama
     environment:
-      QDRANT_API_KEY: "test-key"
-    command: ./qdrant --api-key "test-key"
+      OLLAMA_HOST: "0.0.0.0:11434"
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  qdrant:
+    image: qdrant/qdrant:v1.17.1
+    container_name: qdrant-vector-store
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
 
 volumes:
   qdrant_data:
+    driver: local
+  ollama_data:
     driver: local

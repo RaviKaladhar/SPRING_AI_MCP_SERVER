@@ -1,12 +1,17 @@
 # Build output
 build/
+target/
 .gradle/
 *.class
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # IDE
 .idea/
 .vscode/
+.classpath
+.factorypath
+.settings/
 *.iml
 *.iws
 *.ipr
