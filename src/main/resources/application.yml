@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: spring-ai-mcp-server
+  profiles:
+    active: dev
+  jpa:
+    show-sql: false
+  jackson:
+    serialization:
+      indent-output: true
+server:
+  port: 8080
+logging:
+  level:
+    root: INFO
+    com.project: INFO
