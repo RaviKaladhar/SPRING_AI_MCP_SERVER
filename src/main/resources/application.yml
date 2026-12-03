@@ -1,38 +1,40 @@
 spring:
   application:
     name: spring-ai-mcp-server
-  profiles:
-    active: dev
-  jpa:
-    show-sql: false
-  jackson:
-    serialization:
-      indent-output: true
   ai:
+    mcp:
+      server:
+        name: video-transcript-tools
+        protocol: SSE
+        type: SYNC
+        sse-endpoint: /sse
+    model:
+      chat: none
     ollama:
       base-url: http://localhost:11434
       embedding:
         options:
           model: embeddinggemma
-      chat:
-        options:
-          model: gemma4
-          num-ctx: 8192
     vectorstore:
       qdrant:
         host: localhost
         port: 6334
-        api-key: test-key
         collection-name: video-rag
         initialize-schema: true
-        embedding-dimension: 768
 
 server:
   port: 8080
+  address: 127.0.0.1
 
 video:
-  upload:
-    dir: ./uploads
+  storage:
+    path: ${VIDEO_STORAGE_PATH:${user.home}/video-rag-storage}
+  ffmpeg:
+    executable: ${FFMPEG_EXECUTABLE:ffmpeg}
+  whisper:
+    executable: ${WHISPER_EXECUTABLE:whisper-cli}
+    model: ${WHISPER_MODEL:${user.home}/models/ggml-base.en.bin}
+  process-timeout-seconds: ${VIDEO_PROCESS_TIMEOUT_SECONDS:1800}
 
 logging:
   level:
