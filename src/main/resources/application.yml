@@ -8,8 +8,32 @@ spring:
   jackson:
     serialization:
       indent-output: true
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: embeddinggemma
+      chat:
+        options:
+          model: gemma4
+          num-ctx: 8192
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        api-key: test-key
+        collection-name: video-rag
+        initialize-schema: true
+        embedding-dimension: 768
+
 server:
   port: 8080
+
+video:
+  upload:
+    dir: ./uploads
+
 logging:
   level:
     root: INFO
